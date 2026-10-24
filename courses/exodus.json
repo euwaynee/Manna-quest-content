@@ -1,0 +1,498 @@
+{
+  "id": "exodus",
+  "title": "Journey Through Exodus",
+  "version": 1,
+  "description": "Crossing the sea, bread from heaven, and the Sabbath (Exodus 14-20).",
+  "units": [
+    {
+      "id": "u1",
+      "title": "Crossing the Sea",
+      "subtitle": "Exodus 14",
+      "lessons": [
+        {
+          "id": "u1l1",
+          "title": "Trapped at the Sea",
+          "reference": "Exodus 14:1-14",
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "Who led the Israelites out of Egypt?",
+              "options": [
+                "Joshua",
+                "Aaron",
+                "Moses",
+                "Pharaoh"
+              ],
+              "answer": 2,
+              "explanation": "God used Moses to lead Israel out of Egypt."
+            },
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "The Israelites were trapped between the sea and Pharaoh's army.",
+              "answer": true,
+              "explanation": "Pharaoh's chariots pursued them to the shore of the sea (Exodus 14:9)."
+            },
+            {
+              "type": "fill",
+              "prompt": "Complete the verse (Exodus 14:13, KJV)",
+              "verse": "Fear ye not, stand ___, and see the salvation of the LORD.",
+              "bank": [
+                "still",
+                "back",
+                "firm",
+                "up"
+              ],
+              "answer": "still"
+            },
+            {
+              "type": "order",
+              "prompt": "Put Exodus 14:13 in order",
+              "pieces": [
+                "Fear ye not,",
+                "stand still,",
+                "and see the salvation",
+                "of the LORD."
+              ]
+            },
+            {
+              "type": "choice",
+              "prompt": "What did Moses tell the frightened people to do?",
+              "options": [
+                "Fight the army",
+                "Stand still and see God's salvation",
+                "Run back to Egypt",
+                "Build a wall"
+              ],
+              "answer": 1,
+              "explanation": "\"The LORD shall fight for you, and ye shall hold your peace\" (Exodus 14:14)."
+            },
+            {
+              "type": "match",
+              "prompt": "Match each name to its part in the story",
+              "pairs": [
+                {
+                  "left": "Moses",
+                  "right": "Told the people not to fear"
+                },
+                {
+                  "left": "Pharaoh",
+                  "right": "Chased Israel with chariots"
+                },
+                {
+                  "left": "The LORD",
+                  "right": "Fought for Israel"
+                },
+                {
+                  "left": "Pillar of cloud",
+                  "right": "Stood between the two camps"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u1l2",
+          "title": "Through the Waters",
+          "reference": "Exodus 14:21-31",
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "What did Moses do before the sea divided?",
+              "options": [
+                "Struck the ground",
+                "Stretched out his hand over the sea",
+                "Played a trumpet",
+                "Prayed on a mountain"
+              ],
+              "answer": 1,
+              "explanation": "Moses stretched out his hand, and the LORD drove the sea back with a strong east wind (Exodus 14:21)."
+            },
+            {
+              "type": "choice",
+              "prompt": "What were the waters to Israel on their right hand and on their left?",
+              "options": [
+                "A wall",
+                "A bridge",
+                "A river",
+                "A fire"
+              ],
+              "answer": 0,
+              "explanation": "\"The waters were a wall unto them on their right hand, and on their left\" (Exodus 14:22)."
+            },
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "Israel crossed the sea on dry ground.",
+              "answer": true,
+              "explanation": "Exodus 14:22 says they went into the midst of the sea upon the dry ground."
+            },
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "Pharaoh's army crossed safely behind Israel.",
+              "answer": false,
+              "explanation": "The waters returned and covered the chariots and horsemen (Exodus 14:28)."
+            },
+            {
+              "type": "order",
+              "prompt": "Put these events in order",
+              "pieces": [
+                "Moses stretches out his hand",
+                "The sea is driven back",
+                "Israel crosses on dry ground",
+                "The waters return over the Egyptians"
+              ]
+            },
+            {
+              "type": "fill",
+              "prompt": "Complete the verse (Exodus 15:2, KJV)",
+              "verse": "The LORD is my strength and song, and he is become my ___.",
+              "bank": [
+                "salvation",
+                "shepherd",
+                "shield",
+                "king"
+              ],
+              "answer": "salvation"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u2",
+      "title": "Bread from Heaven",
+      "subtitle": "Exodus 16",
+      "lessons": [
+        {
+          "id": "u2l1",
+          "title": "Hungry in the Wilderness",
+          "reference": "Exodus 16:1-16",
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "What did the people complain about in the wilderness?",
+              "options": [
+                "The cold nights",
+                "Having no food",
+                "Too many enemies",
+                "The long road"
+              ],
+              "answer": 1,
+              "explanation": "They were hungry and wished they were back in Egypt where they had bread (Exodus 16:3)."
+            },
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "God promised to send bread from heaven.",
+              "answer": true,
+              "explanation": "\"I will rain bread from heaven for you\" (Exodus 16:4)."
+            },
+            {
+              "type": "fill",
+              "prompt": "Complete the verse (Exodus 16:4, KJV)",
+              "verse": "Behold, I will rain ___ from heaven for you.",
+              "bank": [
+                "stones",
+                "water",
+                "bread",
+                "fire"
+              ],
+              "answer": "bread"
+            },
+            {
+              "type": "choice",
+              "prompt": "When would God give them meat, and when bread?",
+              "options": [
+                "Bread in the evening, meat in the morning",
+                "Meat in the evening, bread in the morning",
+                "Both only on the Sabbath",
+                "Both at noon"
+              ],
+              "answer": 1,
+              "explanation": "\"At even ye shall eat flesh, and in the morning ye shall be filled with bread\" (Exodus 16:12)."
+            },
+            {
+              "type": "order",
+              "prompt": "Put Exodus 16:4 in order",
+              "pieces": [
+                "Behold,",
+                "I will rain bread",
+                "from heaven",
+                "for you."
+              ]
+            },
+            {
+              "type": "match",
+              "prompt": "Match each item to its detail",
+              "pairs": [
+                {
+                  "left": "Quail",
+                  "right": "Came in the evening"
+                },
+                {
+                  "left": "Manna",
+                  "right": "Appeared in the morning"
+                },
+                {
+                  "left": "Dew",
+                  "right": "Lay around the camp"
+                },
+                {
+                  "left": "Omer",
+                  "right": "Measure gathered for each person"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u2l2",
+          "title": "What Is It?",
+          "reference": "Exodus 16:13-31",
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "In Exodus 16:31, what did manna taste like?",
+              "options": [
+                "Wafers made with honey",
+                "Salted fish",
+                "Olive oil",
+                "Roasted lamb"
+              ],
+              "answer": 0,
+              "explanation": "\"The taste of it was like wafers made with honey\" (Exodus 16:31)."
+            },
+            {
+              "type": "fill",
+              "prompt": "Complete the verse (Exodus 16:15, KJV)",
+              "verse": "This is the ___ which the LORD hath given you to eat.",
+              "bank": [
+                "land",
+                "law",
+                "bread",
+                "word"
+              ],
+              "answer": "bread"
+            },
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "On ordinary days, manna kept overnight stayed fresh.",
+              "answer": false,
+              "explanation": "Leftover manna bred worms and stank (Exodus 16:20). The exception was the day before the Sabbath."
+            },
+            {
+              "type": "choice",
+              "prompt": "What happened to those who gathered much or little?",
+              "options": [
+                "Those who gathered much had extra",
+                "Those who gathered little went hungry",
+                "Everyone had just enough",
+                "Only leaders were fed"
+              ],
+              "answer": 2,
+              "explanation": "\"He that gathered much had nothing over, and he that gathered little had no lack\" (Exodus 16:18)."
+            },
+            {
+              "type": "choice",
+              "prompt": "What did God give on the sixth day?",
+              "options": [
+                "Nothing",
+                "Quail only",
+                "Water from a rock",
+                "A double portion"
+              ],
+              "answer": 3,
+              "explanation": "On the sixth day they gathered twice as much (Exodus 16:22)."
+            },
+            {
+              "type": "fill",
+              "prompt": "Complete the verse (Matthew 4:4, KJV)",
+              "verse": "Man shall not live by bread alone, but by every ___ that proceedeth out of the mouth of God.",
+              "bank": [
+                "hand",
+                "word",
+                "thing",
+                "day"
+              ],
+              "answer": "word"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "u3",
+      "title": "Rest and Word",
+      "subtitle": "Exodus 20 · Psalm 119",
+      "lessons": [
+        {
+          "id": "u3l1",
+          "title": "Remember the Sabbath",
+          "reference": "Exodus 20:8-11",
+          "questions": [
+            {
+              "type": "fill",
+              "prompt": "Complete the verse (Exodus 20:8, KJV)",
+              "verse": "Remember the sabbath day, to keep it ___.",
+              "bank": [
+                "holy",
+                "quiet",
+                "free",
+                "whole"
+              ],
+              "answer": "holy"
+            },
+            {
+              "type": "choice",
+              "prompt": "Which day does the fourth commandment call the Sabbath?",
+              "options": [
+                "The first day",
+                "The sixth day",
+                "The seventh day",
+                "Any day you choose"
+              ],
+              "answer": 2,
+              "explanation": "\"The seventh day is the sabbath of the LORD thy God\" (Exodus 20:10)."
+            },
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "God blessed the seventh day and made it holy.",
+              "answer": true,
+              "explanation": "Exodus 20:11 connects the Sabbath to God's rest after creation."
+            },
+            {
+              "type": "order",
+              "prompt": "Put Exodus 20:9-10 in order",
+              "pieces": [
+                "Six days shalt thou labour,",
+                "and do all thy work:",
+                "but the seventh day",
+                "is the sabbath of the LORD thy God."
+              ]
+            },
+            {
+              "type": "choice",
+              "prompt": "How did manna prepare Israel for the Sabbath?",
+              "options": [
+                "It fell only on the Sabbath",
+                "A double portion fell on day six and none on day seven",
+                "It never fell on Fridays",
+                "It fell at night"
+              ],
+              "answer": 1,
+              "explanation": "Exodus 16:22-26 — they gathered double on the sixth day and found none on the seventh."
+            },
+            {
+              "type": "match",
+              "prompt": "Match each day to what happened",
+              "pairs": [
+                {
+                  "left": "Day six",
+                  "right": "Gather a double portion"
+                },
+                {
+                  "left": "Day seven",
+                  "right": "Rest, no manna fell"
+                },
+                {
+                  "left": "Other days",
+                  "right": "Gather only what you need"
+                },
+                {
+                  "left": "Jar of manna",
+                  "right": "Kept as a reminder"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "u3l2",
+          "title": "A Lamp for My Path",
+          "reference": "Psalm 119:105",
+          "questions": [
+            {
+              "type": "order",
+              "prompt": "Put Psalm 119:105 in order",
+              "pieces": [
+                "Thy word is a lamp",
+                "unto my feet,",
+                "and a light",
+                "unto my path."
+              ]
+            },
+            {
+              "type": "fill",
+              "prompt": "Complete the verse (Psalm 119:105, KJV)",
+              "verse": "Thy word is a lamp unto my ___, and a light unto my path.",
+              "bank": [
+                "feet",
+                "hands",
+                "eyes",
+                "house"
+              ],
+              "answer": "feet"
+            },
+            {
+              "type": "choice",
+              "prompt": "Which Gospel records Jesus saying \"I am the bread of life\"?",
+              "options": [
+                "Mark",
+                "Luke",
+                "John",
+                "Matthew"
+              ],
+              "answer": 2,
+              "explanation": "John 6:35."
+            },
+            {
+              "type": "choice",
+              "prompt": "Which verse says man shall not live by bread alone?",
+              "options": [
+                "John 3:16",
+                "Matthew 4:4",
+                "Psalm 23:1",
+                "Genesis 1:1"
+              ],
+              "answer": 1,
+              "explanation": "Jesus quoted Deuteronomy 8:3 in Matthew 4:4."
+            },
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "Manna was given fresh each morning.",
+              "answer": true,
+              "explanation": "God supplied it daily, teaching Israel to trust Him for each day (Exodus 16)."
+            },
+            {
+              "type": "match",
+              "prompt": "Match the passage to its theme",
+              "pairs": [
+                {
+                  "left": "Exodus 14",
+                  "right": "Crossing the sea"
+                },
+                {
+                  "left": "Exodus 16",
+                  "right": "Bread from heaven"
+                },
+                {
+                  "left": "Exodus 20",
+                  "right": "The Ten Commandments"
+                },
+                {
+                  "left": "Psalm 119",
+                  "right": "Love for God's word"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

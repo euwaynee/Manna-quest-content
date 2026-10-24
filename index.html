@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manna Quest Editor</title>
+<style>
+:root{
+  --bg:#FFF8EC;--surface:#FFFDF8;--sv:#EDE3D0;--onsv:#5B4F3D;--ov:#D9CBB0;--on:#2A2116;
+  --gold:#F2B635;--goldlip:#C98A12;--ongold:#2B1B00;--sky:#3D86C6;--skylip:#2A6197;--skyc:#D3E6F8;
+  --ok:#2E7D32;--okc:#DDF4C4;--bad:#B3261E;--badc:#FFDAD6;--radius:14px;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#17130C;--surface:#211B11;--sv:#3A3224;--onsv:#D0C4AC;--ov:#4F4531;--on:#F0E6D2;--skyc:#1F4E78}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--on);font-size:15px}
+button,input,textarea,select{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:5;background:var(--surface);border-bottom:2px solid var(--ov);display:flex;align-items:center;gap:10px;padding:10px 16px;flex-wrap:wrap}
+header h1{font-size:18px;margin:0;font-weight:800;flex:1;min-width:160px}
+header h1 small{display:block;font-size:12px;font-weight:600;color:var(--onsv)}
+.btn{border:2px solid var(--ov);background:var(--surface);border-radius:12px;padding:8px 14px;font-weight:700;cursor:pointer}
+.btn:hover{border-color:var(--sky)}
+.btn.primary{background:var(--gold);border-color:var(--goldlip);color:var(--ongold);box-shadow:0 3px 0 var(--goldlip)}
+.btn.primary:active{transform:translateY(2px);box-shadow:0 1px 0 var(--goldlip)}
+.btn.small{padding:4px 9px;font-size:13px;border-radius:9px}
+.btn.danger{color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:default}
+.status{font-size:13px;color:var(--onsv)}
+.layout{display:grid;grid-template-columns:300px 1fr;gap:16px;padding:16px;max-width:1300px;margin:0 auto}
+@media (max-width:800px){.layout{grid-template-columns:1fr;padding:12px}}
+.layout > *,.q-b > *,.list-item > *{min-width:0}
+.preview h4,.p-opt,.q-h .sum{overflow-wrap:anywhere}
+aside,.panel{background:var(--surface);border:2px solid var(--ov);border-radius:var(--radius);padding:14px}
+aside{align-self:start;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+@media (max-width:800px){aside{position:static;max-height:none}}
+label{display:block;font-size:13px;font-weight:700;color:var(--onsv);margin:10px 0 4px}
+input[type=text],textarea,select{width:100%;border:2px solid var(--ov);border-radius:10px;padding:8px 10px;background:var(--bg)}
+input[type=text]:focus,textarea:focus,select:focus{outline:none;border-color:var(--sky)}
+textarea{min-height:64px;resize:vertical}
+.row{display:flex;gap:8px;align-items:center}
+.row > input[type=text]{flex:1}
+.unit{margin-top:12px;border-top:2px dashed var(--ov);padding-top:10px}
+.unit-h{display:flex;align-items:center;gap:6px}
+.unit-h b{flex:1;font-size:14px}
+.chip{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;background:var(--sv);color:var(--onsv);text-transform:uppercase;letter-spacing:.4px}
+.lesson-item{display:flex;align-items:center;gap:6px;width:100%;text-align:left;border:2px solid transparent;background:none;border-radius:10px;padding:7px 8px;cursor:pointer;margin-top:4px}
+.lesson-item:hover{background:var(--bg)}
+.lesson-item.sel{border-color:var(--sky);background:var(--skyc)}
+.lesson-item span{flex:1}
+.err{display:inline-block;min-width:20px;text-align:center;font-size:11px;font-weight:800;padding:2px 6px;border-radius:999px;background:var(--badc);color:var(--bad)}
+h2{margin:0 0 6px;font-size:20px}
+.muted{color:var(--onsv);font-size:13px}
+.q{border:2px solid var(--ov);border-radius:var(--radius);margin-top:14px;background:var(--bg);overflow:hidden}
+.q.has-err{border-color:var(--bad)}
+.q-h{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--surface);cursor:pointer}
+.q-h .sum{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q-b{display:grid;grid-template-columns:1fr 280px;gap:16px;padding:12px}
+@media (max-width:1000px){.q-b{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:500px){.panel,aside{padding:10px}.q-b{padding:10px}.q-h{flex-wrap:wrap}.q-h .sum{flex-basis:100%;order:5;white-space:normal}}
+.list-item{display:flex;gap:6px;align-items:center;margin-top:6px}
+.list-item input[type=text]{flex:1}
+.errors{margin-top:10px;color:var(--bad);font-size:13px;font-weight:600}
+.errors div::before{content:"⚠ "}
+.add-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:12px;border:2px dashed var(--ov);border-radius:var(--radius)}
+/* phone-style preview */
+.preview{background:var(--bg);border:2px solid var(--ov);border-radius:20px;padding:14px;align-self:start}
+.preview .pt{font-size:12px;font-weight:800;color:var(--onsv);margin-bottom:6px}
+.preview h4{margin:0 0 10px;font-size:17px;line-height:1.3}
+.p-opt{border:2px solid var(--ov);border-radius:12px;padding:9px 11px;margin-top:7px;background:var(--surface);font-size:14px}
+.p-opt.ok{border-color:var(--ok);background:var(--okc);color:#1B3300}
+.p-stmt{background:#FFE6A8;color:#3A2600;border-radius:12px;padding:10px;font-weight:600}
+.p-verse{background:var(--surface);border-radius:12px;padding:10px;font-size:15px;line-height:1.5}
+.p-verse u{color:var(--sky);font-weight:800}
+.p-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.p-chip{border:2px solid var(--ov);border-radius:9px;padding:5px 9px;font-size:13px;background:var(--surface)}
+.p-pairs{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+dialog{border:2px solid var(--ov);border-radius:18px;background:var(--surface);color:var(--on);max-width:560px;width:calc(100% - 32px)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--on);color:var(--bg);padding:10px 16px;border-radius:12px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw;z-index:20}
+.toast.on{opacity:1}
+.empty{padding:40px 10px;text-align:center;color:var(--onsv)}
+code{background:var(--sv);padding:1px 5px;border-radius:5px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Manna Quest Editor<small id="status">Loading…</small></h1>
+  <button class="btn" id="btnSettings">⚙ GitHub</button>
+  <button class="btn" id="btnImport">Import</button>
+  <button class="btn" id="btnExport">Download</button>
+  <button class="btn primary" id="btnPublish">Publish</button>
+</header>
+<div class="layout">
+  <aside id="sidebar"></aside>
+  <main class="panel" id="main"></main>
+</div>
+
+<dialog id="dlgSettings">
+  <h2>Connect to GitHub</h2>
+  <p class="muted">Publishing writes your lessons to the content repository, and the app picks them up within a few minutes.
+  Create a token at <b>github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>:
+  repository access <i>Only select repositories</i> → <code>manna-quest-content</code>, permission <i>Contents: Read and write</i>.
+  The token is saved only in this browser.</p>
+  <label>Repository (owner/name)</label><input type="text" id="setRepo">
+  <label>Branch</label><input type="text" id="setBranch">
+  <label>Token</label><input type="text" id="setToken" placeholder="github_pat_…" autocomplete="off">
+  <div class="row" style="margin-top:14px;justify-content:flex-end">
+    <button class="btn danger" id="setForget">Forget token</button>
+    <button class="btn" id="setCancel">Cancel</button>
+    <button class="btn primary" id="setSave">Save &amp; reload</button>
+  </div>
+</dialog>
+<input type="file" id="fileImport" accept=".json,application/json" hidden>
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+/* ---------- settings & storage ---------- */
+const LS = {
+  get(k, d) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+const settings = Object.assign({ repo: "euwaynee/manna-quest-content", branch: "main", token: "" }, LS.get("mq.settings", {}));
+const DRAFT_KEY = "mq.draft";
+
+/* ---------- state ---------- */
+// courses: [{ id, title, file, version, description, units:[{id,title,subtitle,lessons:[{id,title,reference,questions:[...]}]}] }]
+let state = { courses: [], ci: 0, sel: null /* {u,l} */, open: {} /* question index -> expanded */ };
+let published = {};        // file -> serialized course text as last published/loaded
+let publishedIndex = "";
+
+/* ---------- helpers ---------- */
+const $ = (id) => document.getElementById(id);
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "class") el.className = v;
+    else if (k === "value") el.value = v;
+    else if (k === "checked") el.checked = !!v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const kid of kids.flat()) if (kid !== null && kid !== undefined && kid !== false) el.append(kid instanceof Node ? kid : String(kid));
+  return el;
+}
+const rid = (p) => p + Math.random().toString(36).slice(2, 8);
+const slug = (s) => (s || "course").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40) || "course";
+function toast(msg, ms = 2600) { const t = $("toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), ms); }
+const course = () => state.courses[state.ci];
+const lesson = () => { const c = course(); const s = state.sel; return c && s && c.units[s.u] ? c.units[s.u].lessons[s.l] : null; };
+function move(arr, i, d) { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; }
+
+/* ---------- serialization (exactly what the app reads) ---------- */
+function cleanQuestion(q) {
+  switch (q.type) {
+    case "choice": return { type: "choice", prompt: q.prompt, options: q.options, answer: q.answer, ...(q.explanation ? { explanation: q.explanation } : {}) };
+    case "truefalse": return { type: "truefalse", prompt: q.prompt, statement: q.statement, answer: !!q.answer, ...(q.explanation ? { explanation: q.explanation } : {}) };
+    case "fill": return { type: "fill", prompt: q.prompt, verse: q.verse, bank: q.bank, answer: q.answer, ...(q.explanation ? { explanation: q.explanation } : {}) };
+    case "order": return { type: "order", prompt: q.prompt, pieces: q.pieces, ...(q.explanation ? { explanation: q.explanation } : {}) };
+    case "match": return { type: "match", prompt: q.prompt, pairs: q.pairs.map(p => ({ left: p.left, right: p.right })), ...(q.explanation ? { explanation: q.explanation } : {}) };
+  }
+}
+function courseJson(c, version) {
+  return JSON.stringify({
+    id: c.id, title: c.title, version: version ?? c.version, description: c.description || "",
+    units: c.units.map(u => ({ id: u.id, title: u.title, subtitle: u.subtitle || "",
+      lessons: u.lessons.map(l => ({ id: l.id, title: l.title, reference: l.reference || "", questions: l.questions.map(cleanQuestion) })) })),
+  }, null, 2) + "\n";
+}
+const sameContent = (a, b) => { try { const x = JSON.parse(a), y = JSON.parse(b); delete x.version; delete y.version; return JSON.stringify(x) === JSON.stringify(y); } catch { return false; } };
+function indexJson() {
+  return JSON.stringify({ courses: state.courses.map(c => ({ id: c.id, title: c.title, file: c.file, version: c.version, description: c.description || "" })) }, null, 2) + "\n";
+}
+
+/* ---------- validation (mirrors what the app can display) ---------- */
+function validate(q) {
+  const e = [];
+  const blank = (s) => !s || !String(s).trim();
+  if (blank(q.prompt)) e.push("Add a question/instruction.");
+  if (q.type === "choice") {
+    const opts = q.options.filter(o => !blank(o));
+    if (opts.length < 2) e.push("Add at least 2 options.");
+    if (q.options.some(blank)) e.push("Remove or fill empty options.");
+    if (!(q.answer >= 0 && q.answer < q.options.length)) e.push("Pick the correct option.");
+    if (new Set(q.options).size !== q.options.length) e.push("Options must be different.");
+  } else if (q.type === "truefalse") {
+    if (blank(q.statement)) e.push("Add the statement.");
+  } else if (q.type === "fill") {
+    const n = (q.verse.match(/___/g) || []).length;
+    if (n !== 1) e.push("The verse needs exactly one blank: ___");
+    if (blank(q.answer)) e.push("Add the correct word.");
+    if (q.bank.filter(w => !blank(w)).length < 2) e.push("Add at least one wrong choice.");
+    if (q.bank.some(blank)) e.push("Remove or fill empty word choices.");
+    if (new Set(q.bank).size !== q.bank.length) e.push("Word choices must be different.");
+  } else if (q.type === "order") {
+    if (q.pieces.length < 2) e.push("Add at least 2 pieces.");
+    if (q.pieces.some(blank)) e.push("Remove or fill empty pieces.");
+    if (new Set(q.pieces).size !== q.pieces.length) e.push("Pieces must be different.");
+  } else if (q.type === "match") {
+    if (q.pairs.length < 2) e.push("Add at least 2 pairs.");
+    if (q.pairs.some(p => blank(p.left) || blank(p.right))) e.push("Fill both sides of every pair.");
+    if (new Set(q.pairs.map(p => p.left)).size !== q.pairs.length || new Set(q.pairs.map(p => p.right)).size !== q.pairs.length) e.push("Each side must be unique.");
+  }
+  return e;
+}
+const lessonErrors = (l) => l.questions.reduce((n, q) => n + (validate(q).length ? 1 : 0), 0) + (l.questions.length ? 0 : 1) + (l.title.trim() ? 0 : 1);
+function allErrors() {
+  const out = [];
+  state.courses.forEach(c => {
+    if (!c.title.trim()) out.push(`A course has no title`);
+    if (!c.units.some(u => u.lessons.length)) out.push(`"${c.title}" has no lessons`);
+    c.units.forEach(u => u.lessons.forEach(l => { if (lessonErrors(l)) out.push(`"${c.title}" › ${u.title} › ${l.title || "(untitled lesson)"}`); }));
+  });
+  return out;
+}
+
+/* ---------- question templates ---------- */
+const TEMPLATES = {
+  choice: () => ({ type: "choice", prompt: "", options: ["", "", ""], answer: 0, explanation: "" }),
+  truefalse: () => ({ type: "truefalse", prompt: "True or false?", statement: "", answer: true, explanation: "" }),
+  fill: () => ({ type: "fill", prompt: "Complete the verse", verse: "", bank: ["", ""], answer: "", _wrong: [""], explanation: "" }),
+  order: () => ({ type: "order", prompt: "Put the verse in order", pieces: ["", ""], explanation: "" }),
+  match: () => ({ type: "match", prompt: "Match each item", pairs: [{ left: "", right: "" }, { left: "", right: "" }], explanation: "" }),
+};
+const TYPE_NAMES = { choice: "Multiple choice", truefalse: "True / false", fill: "Fill the blank", order: "Put in order", match: "Match pairs" };
+
+/* Fill questions: the editor keeps the wrong words in q._wrong; the app's bank is [answer + wrong words],
+   with the answer at a stable position that depends on the text (so it isn't always first). */
+function setFillBank(q) {
+  const words = (q._wrong || []).slice();
+  const pos = words.length ? (q.verse.length + q.answer.length) % (words.length + 1) : 0;
+  words.splice(pos, 0, q.answer);
+  q.bank = words;
+}
+const fillDistractors = (q) => { const b = q.bank.slice(); const i = b.indexOf(q.answer); if (i >= 0) b.splice(i, 1); return b; };
+
+/* ---------- loading ---------- */
+const RAW = () => `https://raw.githubusercontent.com/${settings.repo}/${settings.branch}/courses`;
+const api = (path) => `https://api.github.com/repos/${settings.repo}/contents/${path}`;
+const b64decode = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\n/g, "")), c => c.charCodeAt(0)));
+function b64encode(text) { const bytes = new TextEncoder().encode(text); let s = ""; bytes.forEach(b => s += String.fromCharCode(b)); return btoa(s); }
+
+async function ghGet(path) {
+  const r = await fetch(api(path) + `?ref=${encodeURIComponent(settings.branch)}`, { headers: authHeaders(), cache: "no-store" });
+  if (r.status === 404) return null;
+  if (!r.ok) throw new Error(`GitHub ${r.status} reading ${path}`);
+  const j = await r.json();
+  return { sha: j.sha, text: b64decode(j.content) };
+}
+async function ghPut(path, text, message, sha) {
+  const r = await fetch(api(path), { method: "PUT", headers: { ...authHeaders(), "Content-Type": "application/json" },
+    body: JSON.stringify({ message, content: b64encode(text), branch: settings.branch, ...(sha ? { sha } : {}) }) });
+  if (!r.ok) { let m = ""; try { m = (await r.json()).message; } catch {} throw new Error(`GitHub ${r.status} writing ${path}${m ? ": " + m : ""}`); }
+}
+const authHeaders = () => settings.token ? { Authorization: `Bearer ${settings.token}`, Accept: "application/vnd.github+json" } : { Accept: "application/vnd.github+json" };
+
+async function readFile(name) {
+  if (settings.token) { const f = await ghGet(`courses/${name}`); return f ? f.text : null; }
+  const r = await fetch(`${RAW()}/${name}?t=${Date.now()}`, { cache: "no-store" });
+  return r.ok ? r.text() : null;
+}
+
+function hydrate(c, entry) {
+  // Fill in anything older files might lack, so the editor can rely on it.
+  c.file = entry?.file || c.file || `${slug(c.id)}.json`;
+  c.version = entry?.version ?? c.version ?? 1;
+  c.description = c.description ?? entry?.description ?? "";
+  c.units = (c.units || []).map(u => ({ id: u.id || rid("u-"), title: u.title || "", subtitle: u.subtitle || "",
+    lessons: (u.lessons || []).map(l => ({ id: l.id || rid("l-"), title: l.title || "", reference: l.reference || "",
+      questions: (l.questions || []).map(q => {
+        const full = Object.assign(TEMPLATES[q.type] ? TEMPLATES[q.type]() : {}, q, { explanation: q.explanation || "" });
+        if (full.type === "fill" && !q._wrong) full._wrong = fillDistractors(full);
+        return full;
+      }) })) }));
+  return c;
+}
+
+async function loadPublished() {
+  status("Loading published lessons…");
+  const indexText = await readFile("index.json");
+  if (!indexText) throw new Error("Couldn't find courses/index.json in " + settings.repo);
+  const index = JSON.parse(indexText);
+  const courses = [];
+  published = {};
+  for (const entry of index.courses) {
+    const text = await readFile(entry.file);
+    if (!text) continue;
+    published[entry.file] = text;
+    courses.push(hydrate(JSON.parse(text), entry));
+  }
+  publishedIndex = indexText;
+  state.courses = courses;
+  state.ci = 0; state.sel = null; state.open = {};
+}
+
+/* ---------- drafts ---------- */
+let saveTimer = null;
+function changed() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => { LS.set(DRAFT_KEY, { courses: state.courses, published, publishedIndex, savedAt: Date.now() }); status(); }, 400);
+  refreshBadges();
+}
+function hasUnpublished() {
+  if (indexJson() !== publishedIndex && !sameIndex()) return true;
+  return state.courses.some(c => !published[c.file] || !sameContent(published[c.file], courseJson(c)));
+}
+function sameIndex() { try { const a = JSON.parse(publishedIndex).courses.map(c => c.id + c.title + c.file + (c.description || "")); const b = state.courses.map(c => c.id + c.title + c.file + (c.description || "")); return JSON.stringify(a) === JSON.stringify(b); } catch { return false; } }
+function status(msg) {
+  const where = settings.token ? `connected to ${settings.repo}` : `read-only (connect GitHub to publish)`;
+  $("status").textContent = msg || `${hasUnpublished() ? "Unpublished changes · draft saved in this browser" : "All changes published"} · ${where}`;
+}
+
+/* ---------- rendering: sidebar ---------- */
+function renderSidebar() {
+  const sb = $("sidebar"); sb.replaceChildren();
+  const c = course();
+  sb.append(
+    h("label", {}, "Course"),
+    h("div", { class: "row" },
+      h("select", { onchange: (e) => { state.ci = +e.target.value; state.sel = null; renderAll(); } },
+        state.courses.map((x, i) => h("option", { value: i, selected: i === state.ci ? "selected" : null }, x.title || "(untitled)"))),
+      h("button", { class: "btn small", title: "New course", onclick: newCourse }, "+ New")),
+    h("button", { class: "lesson-item" + (state.sel ? "" : " sel"), onclick: () => { state.sel = null; renderAll(); } }, h("span", {}, "📘 Course details")),
+  );
+  if (!c) return;
+  c.units.forEach((u, ui) => {
+    sb.append(h("div", { class: "unit" },
+      h("div", { class: "unit-h" },
+        h("span", { class: "chip" }, `Unit ${ui + 1}`),
+        h("b", {}, u.title || "(untitled unit)"),
+        h("button", { class: "btn small", title: "Move up", onclick: () => { move(c.units, ui, -1); state.sel = null; changed(); renderAll(); } }, "↑"),
+        h("button", { class: "btn small", title: "Move down", onclick: () => { move(c.units, ui, 1); state.sel = null; changed(); renderAll(); } }, "↓")),
+      u.lessons.map((l, li) => {
+        const n = lessonErrors(l);
+        const sel = state.sel && state.sel.u === ui && state.sel.l === li;
+        return h("button", { class: "lesson-item" + (sel ? " sel" : ""), "data-lesson": `${ui}:${li}`, onclick: () => { state.sel = { u: ui, l: li }; state.open = {}; renderAll(); } },
+          h("span", {}, `${li + 1}. ${l.title || "(untitled lesson)"}`), n ? h("span", { class: "err" }, n) : null);
+      }),
+      h("div", { class: "row", style: "margin-top:6px" },
+        h("button", { class: "btn small", onclick: () => addLesson(ui) }, "+ Lesson"),
+        h("button", { class: "btn small", onclick: () => editUnit(ui) }, "Edit unit"))));
+  });
+  sb.append(h("button", { class: "btn", style: "margin-top:14px;width:100%", onclick: addUnit }, "+ Add unit"));
+}
+function refreshBadges() {
+  const c = course(); if (!c) return;
+  document.querySelectorAll("[data-lesson]").forEach(el => {
+    const [ui, li] = el.dataset.lesson.split(":").map(Number);
+    const l = c.units[ui]?.lessons[li]; if (!l) return;
+    const n = lessonErrors(l);
+    let b = el.querySelector(".err");
+    if (n && !b) { b = h("span", { class: "err" }); el.append(b); }
+    if (b) { if (n) b.textContent = n; else b.remove(); }
+    el.querySelector("span").textContent = `${li + 1}. ${l.title || "(untitled lesson)"}`;
+  });
+}
+
+/* ---------- rendering: main ---------- */
+function field(labelText, value, oninput, opts = {}) {
+  const input = opts.area
+    ? h("textarea", { value, placeholder: opts.placeholder, oninput: (e) => { oninput(e.target.value); changed(); opts.after && opts.after(); } })
+    : h("input", { type: "text", value, placeholder: opts.placeholder, oninput: (e) => { oninput(e.target.value); changed(); opts.after && opts.after(); } });
+  return [h("label", {}, labelText), input];
+}
+
+function renderMain() {
+  const m = $("main"); m.replaceChildren();
+  const c = course();
+  if (!c) { m.append(h("div", { class: "empty" }, "No courses yet. ", h("button", { class: "btn", onclick: newCourse }, "Create one"))); return; }
+  const l = lesson();
+  if (!l) return renderCourse(m, c);
+  const u = c.units[state.sel.u];
+  m.append(
+    h("div", { class: "row" },
+      h("div", { style: "flex:1" }, h("span", { class: "chip" }, `${u.title} · Lesson ${state.sel.l + 1}`)),
+      h("button", { class: "btn small", onclick: () => { move(u.lessons, state.sel.l, -1); state.sel.l = Math.max(0, state.sel.l - 1); changed(); renderAll(); } }, "↑ Move"),
+      h("button", { class: "btn small", onclick: () => { const n = state.sel.l + 1; if (n < u.lessons.length) { move(u.lessons, state.sel.l, 1); state.sel.l = n; changed(); renderAll(); } } }, "↓ Move"),
+      h("button", { class: "btn small danger", onclick: () => { if (confirm(`Delete lesson "${l.title}"?`)) { u.lessons.splice(state.sel.l, 1); state.sel = null; changed(); renderAll(); } } }, "Delete lesson")),
+    ...field("Lesson title", l.title, v => l.title = v, { placeholder: "e.g. Bread from Heaven" }),
+    ...field("Bible reference / source", l.reference, v => l.reference = v, { placeholder: "e.g. Exodus 16:1-16" }),
+    h("p", { class: "muted" }, `${l.questions.length} question${l.questions.length === 1 ? "" : "s"}. Tip: 5–8 questions makes a 3–5 minute lesson. Mix the types for variety.`),
+  );
+  l.questions.forEach((q, qi) => m.append(renderQuestion(l, q, qi)));
+  m.append(h("div", { class: "add-bar" }, h("b", { style: "width:100%" }, "Add a question"),
+    Object.keys(TEMPLATES).map(t => h("button", { class: "btn small", onclick: () => { l.questions.push(TEMPLATES[t]()); state.open = { [l.questions.length - 1]: true }; changed(); renderAll(); setTimeout(() => m.lastElementChild.previousElementSibling?.scrollIntoView({ behavior: "smooth", block: "center" }), 50); } }, "+ " + TYPE_NAMES[t]))));
+}
+
+function renderCourse(m, c) {
+  const lessons = c.units.reduce((n, u) => n + u.lessons.length, 0);
+  const questions = c.units.reduce((n, u) => n + u.lessons.reduce((k, l) => k + l.questions.length, 0), 0);
+  m.append(
+    h("h2", {}, "Course details"),
+    h("p", { class: "muted" }, `${c.units.length} units · ${lessons} lessons · ${questions} questions · published version ${c.version} · file courses/${c.file}`),
+    ...field("Course title", c.title, v => c.title = v, { after: renderSidebarSoon }),
+    ...field("Short description (shown in the app's course list)", c.description, v => c.description = v, { area: true }),
+    h("p", { class: "muted", style: "margin-top:16px" }, "Course id ", h("code", {}, c.id), " is permanent: it keeps learners' progress linked to this course."),
+    h("div", { class: "row", style: "margin-top:18px" },
+      h("button", { class: "btn danger", onclick: () => { if (confirm(`Remove "${c.title}" from the app? (Learners' progress is kept if you add it back later.)`)) { state.courses.splice(state.ci, 1); state.ci = 0; state.sel = null; changed(); renderAll(); } } }, "Remove course from app")),
+  );
+}
+let sbTimer; function renderSidebarSoon() { clearTimeout(sbTimer); sbTimer = setTimeout(renderSidebar, 300); }
+
+function summary(q) {
+  return (q.type === "truefalse" ? q.statement : q.type === "fill" ? q.verse : q.prompt) || "(empty)";
+}
+
+function renderQuestion(l, q, qi) {
+  const errs = validate(q);
+  const isOpen = !!state.open[qi];
+  const card = h("div", { class: "q" + (errs.length ? " has-err" : "") });
+  const header = h("div", { class: "q-h", onclick: (e) => { if (e.target.closest("button")) return; state.open[qi] = !isOpen; renderMain(); } },
+    h("span", { class: "chip" }, `${qi + 1} · ${TYPE_NAMES[q.type]}`),
+    h("span", { class: "sum" }, summary(q)),
+    errs.length ? h("span", { class: "err" }, "!") : null,
+    h("button", { class: "btn small", title: "Move up", onclick: () => { move(l.questions, qi, -1); state.open = {}; changed(); renderMain(); } }, "↑"),
+    h("button", { class: "btn small", title: "Move down", onclick: () => { move(l.questions, qi, 1); state.open = {}; changed(); renderMain(); } }, "↓"),
+    h("button", { class: "btn small", title: "Duplicate", onclick: () => { l.questions.splice(qi + 1, 0, JSON.parse(JSON.stringify(q))); state.open = { [qi + 1]: true }; changed(); renderMain(); } }, "⧉"),
+    h("button", { class: "btn small danger", title: "Delete", onclick: () => { if (confirm("Delete this question?")) { l.questions.splice(qi, 1); state.open = {}; changed(); renderMain(); } } }, "🗑"));
+  card.append(header);
+  if (!isOpen) return card;
+
+  const form = h("div");
+  const preview = h("div", { class: "preview" });
+  const errBox = h("div", { class: "errors" });
+  const refresh = () => {
+    const e = validate(q);
+    errBox.replaceChildren(...e.map(x => h("div", {}, x)));
+    card.classList.toggle("has-err", e.length > 0);
+    header.querySelector(".sum").textContent = summary(q);
+    renderPreview(preview, q);
+  };
+  const F = (lbl, get, set, opts = {}) => field(lbl, get, v => set(v), { ...opts, after: refresh });
+  const listEditor = (items, placeholder, onChange, extra) => {
+    const box = h("div");
+    const draw = () => {
+      box.replaceChildren(...items.map((val, i) => h("div", { class: "list-item" },
+        extra ? extra(i) : null,
+        h("input", { type: "text", value: val, placeholder: `${placeholder} ${i + 1}`, oninput: (e) => { items[i] = e.target.value; onChange(); changed(); refresh(); } }),
+        h("button", { class: "btn small", title: "Move up", onclick: () => { move(items, i, -1); onChange(true, i, -1); changed(); draw(); refresh(); } }, "↑"),
+        h("button", { class: "btn small danger", title: "Remove", onclick: () => { items.splice(i, 1); onChange(true, i, 0); changed(); draw(); refresh(); } }, "✕"))),
+        h("button", { class: "btn small", style: "margin-top:6px", onclick: () => { items.push(""); onChange(); changed(); draw(); refresh(); } }, "+ Add"));
+    };
+    draw();
+    box.redraw = draw;
+    return box;
+  };
+
+  form.append(...F("Question / instruction", q.prompt, v => q.prompt = v));
+
+  if (q.type === "choice") {
+    form.append(h("label", {}, "Options (select the correct one)"));
+    let box;
+    box = listEditor(q.options, "Option", (structural, i, d) => {
+      if (!structural) return;
+      if (d === 0) { if (q.answer === i) q.answer = 0; else if (q.answer > i) q.answer--; }
+      else if (d === -1 && i > 0) { if (q.answer === i) q.answer = i - 1; else if (q.answer === i - 1) q.answer = i; }
+    }, (i) => h("input", { type: "radio", name: "ans" + qi + Math.random(), checked: q.answer === i, title: "Correct answer", onchange: () => { q.answer = i; changed(); refresh(); box.redraw(); } }));
+    form.append(box, h("p", { class: "muted" }, "The app shows options in this order, so vary where the correct answer sits."));
+  } else if (q.type === "truefalse") {
+    form.append(...F("Statement", q.statement, v => q.statement = v, { area: true }),
+      h("label", {}, "Answer"),
+      h("div", { class: "row" },
+        ["True", "False"].map(t => h("label", { style: "margin:0;display:flex;gap:6px;align-items:center;font-size:15px;color:inherit" },
+          h("input", { type: "radio", name: "tf" + qi, checked: q.answer === (t === "True"), onchange: () => { q.answer = t === "True"; changed(); refresh(); } }), t))));
+  } else if (q.type === "fill") {
+    if (!q._wrong) q._wrong = fillDistractors(q);
+    const verse = h("textarea", { value: q.verse, placeholder: "Fear ye not, stand ___, and see the salvation of the LORD.", oninput: (e) => { q.verse = e.target.value; setFillBank(q); changed(); refresh(); } });
+    form.append(h("label", {}, "Verse or sentence (use ___ for the blank)"), verse,
+      h("button", { class: "btn small", style: "margin-top:6px", onclick: () => {
+        const s = verse.selectionStart, e = verse.selectionEnd, sel = q.verse.slice(s, e).trim();
+        q.verse = q.verse.slice(0, s) + "___" + q.verse.slice(e);
+        if (sel && !q.answer) { q.answer = sel; }
+        setFillBank(q); verse.value = q.verse; changed(); renderMain();
+      } }, "Make selected word the blank"),
+      ...F("Correct word", q.answer, v => { q.answer = v; setFillBank(q); }),
+      h("label", {}, "Wrong choices"),
+      listEditor(q._wrong, "Wrong word", () => setFillBank(q)));
+  } else if (q.type === "order") {
+    form.append(h("label", {}, "Pieces in the CORRECT order (the app shuffles them)"),
+      listEditor(q.pieces, "Piece", () => {}),
+      h("label", {}, "Quick fill: paste a verse and split it with /"),
+      h("div", { class: "row" },
+        h("input", { type: "text", placeholder: "Thy word is a lamp / unto my feet, / and a light / unto my path.", id: "split" + qi }),
+        h("button", { class: "btn small", onclick: () => { const v = document.getElementById("split" + qi).value; const parts = v.split("/").map(s => s.trim()).filter(Boolean); if (parts.length >= 2) { q.pieces = parts; changed(); renderMain(); } else toast("Separate the pieces with /"); } }, "Split")));
+  } else if (q.type === "match") {
+    const box = h("div");
+    const draw = () => {
+      box.replaceChildren(...q.pairs.map((p, i) => h("div", { class: "list-item" },
+        h("input", { type: "text", value: p.left, placeholder: "Left " + (i + 1), oninput: (e) => { p.left = e.target.value; changed(); refresh(); } }),
+        h("span", {}, "↔"),
+        h("input", { type: "text", value: p.right, placeholder: "Right " + (i + 1), oninput: (e) => { p.right = e.target.value; changed(); refresh(); } }),
+        h("button", { class: "btn small danger", onclick: () => { q.pairs.splice(i, 1); changed(); draw(); refresh(); } }, "✕"))),
+        h("button", { class: "btn small", style: "margin-top:6px", onclick: () => { q.pairs.push({ left: "", right: "" }); changed(); draw(); refresh(); } }, "+ Add pair"));
+    };
+    draw();
+    form.append(h("label", {}, "Pairs (the app shuffles the right column)"), box);
+  }
+  form.append(...F("Explanation shown after answering (optional)", q.explanation, v => q.explanation = v, { area: true, placeholder: "e.g. \"I will rain bread from heaven for you\" (Exodus 16:4)." }), errBox);
+
+  card.append(h("div", { class: "q-b" }, form, preview));
+  refresh();
+  return card;
+}
+
+function renderPreview(box, q) {
+  const kids = [h("div", { class: "pt" }, "PREVIEW"), h("h4", {}, q.prompt || "…")];
+  if (q.type === "choice") q.options.forEach((o, i) => kids.push(h("div", { class: "p-opt" + (i === q.answer ? " ok" : "") }, o || "…")));
+  if (q.type === "truefalse") kids.push(h("div", { class: "p-stmt" }, q.statement || "…"), h("div", { class: "p-opt" + (q.answer ? " ok" : "") }, "True"), h("div", { class: "p-opt" + (!q.answer ? " ok" : "") }, "False"));
+  if (q.type === "fill") {
+    const [a, b] = (q.verse || "…").split("___");
+    kids.push(h("div", { class: "p-verse" }, a, h("u", {}, q.answer || "_____"), b ?? ""), h("div", { class: "p-chips" }, q.bank.map(w => h("span", { class: "p-chip" }, w || "…"))));
+  }
+  if (q.type === "order") kids.push(h("div", { class: "p-chips" }, q.pieces.map(w => h("span", { class: "p-chip" }, w || "…"))), h("div", { class: "muted", style: "margin-top:6px" }, "Shown shuffled in the app."));
+  if (q.type === "match") kids.push(h("div", { class: "p-pairs" }, q.pairs.flatMap(p => [h("div", { class: "p-opt" }, p.left || "…"), h("div", { class: "p-opt" }, p.right || "…")])));
+  if (q.explanation) kids.push(h("div", { class: "p-opt ok", style: "margin-top:10px" }, "✔ " + q.explanation));
+  box.replaceChildren(...kids);
+}
+
+function renderAll() { renderSidebar(); renderMain(); status(); }
+
+/* ---------- structure actions ---------- */
+function newCourse() {
+  const title = prompt("Course title (e.g. The Gospel of John, or this quarter's lesson):");
+  if (!title) return;
+  let id = slug(title), n = 2;
+  while (state.courses.some(c => c.id === id)) id = slug(title) + "-" + n++;
+  state.courses.push({ id, title, file: `${id}.json`, version: 0, description: "",
+    units: [{ id: rid("u-"), title: "Unit 1", subtitle: "", lessons: [{ id: rid("l-"), title: "Lesson 1", reference: "", questions: [] }] }] });
+  state.ci = state.courses.length - 1; state.sel = { u: 0, l: 0 }; changed(); renderAll();
+}
+function addUnit() {
+  const c = course(); const title = prompt("Unit title:", `Unit ${c.units.length + 1}`); if (!title) return;
+  c.units.push({ id: rid("u-"), title, subtitle: "", lessons: [] }); changed(); renderAll();
+}
+function editUnit(ui) {
+  const c = course(), u = c.units[ui];
+  const title = prompt("Unit title:", u.title); if (title === null) return;
+  const subtitle = prompt("Unit subtitle (e.g. Bible passage):", u.subtitle || ""); if (subtitle === null) return;
+  if (!title.trim() && confirm("Empty title: delete this unit and its lessons?")) { c.units.splice(ui, 1); state.sel = null; }
+  else { u.title = title.trim() || u.title; u.subtitle = subtitle.trim(); }
+  changed(); renderAll();
+}
+function addLesson(ui) {
+  const u = course().units[ui];
+  u.lessons.push({ id: rid("l-"), title: `Lesson ${u.lessons.length + 1}`, reference: "", questions: [] });
+  state.sel = { u: ui, l: u.lessons.length - 1 }; state.open = {}; changed(); renderAll();
+}
+
+/* ---------- publish / import / export ---------- */
+async function publish() {
+  if (!settings.token) { toast("Connect GitHub first (⚙ GitHub)."); openSettings(); return; }
+  const errs = allErrors();
+  if (errs.length) { alert("Fix these before publishing:\n\n• " + errs.slice(0, 12).join("\n• ")); return; }
+  const btn = $("btnPublish"); btn.disabled = true;
+  try {
+    let count = 0;
+    for (const c of state.courses) {
+      const draft = courseJson(c);
+      if (published[c.file] && sameContent(published[c.file], draft)) continue;
+      const remote = await ghGet(`courses/${c.file}`);
+      const remoteVersion = remote ? (JSON.parse(remote.text).version || 1) : 0;
+      c.version = Math.max(c.version || 0, remoteVersion) + 1;
+      const text = courseJson(c);
+      status(`Publishing ${c.title}…`);
+      await ghPut(`courses/${c.file}`, text, `Update ${c.title} (v${c.version})`, remote?.sha);
+      published[c.file] = text; count++;
+    }
+    const idx = indexJson();
+    if (idx !== publishedIndex) {
+      const remote = await ghGet("courses/index.json");
+      await ghPut("courses/index.json", idx, "Update course list", remote?.sha);
+      publishedIndex = idx;
+    }
+    LS.set(DRAFT_KEY, { courses: state.courses, published, publishedIndex, savedAt: Date.now() });
+    toast(count ? `Published ${count} course${count > 1 ? "s" : ""}. Phones get it on next app start or "Check for new lessons".` : "Nothing new to publish.", 5000);
+  } catch (e) {
+    alert("Publishing failed: " + e.message + "\n\nYour work is still saved in this browser.");
+  } finally { btn.disabled = false; renderAll(); }
+}
+function exportJson() {
+  const c = course(); if (!c) return;
+  const a = h("a", { href: URL.createObjectURL(new Blob([courseJson(c)], { type: "application/json" })), download: c.file });
+  document.body.append(a); a.click(); a.remove();
+}
+function importJson(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const c = hydrate(JSON.parse(reader.result), null);
+      if (!c.id || !c.title || !Array.isArray(c.units)) throw new Error("not a Manna Quest course file");
+      const i = state.courses.findIndex(x => x.id === c.id);
+      if (i >= 0) { if (!confirm(`Replace the existing course "${state.courses[i].title}"?`)) return; c.version = state.courses[i].version; state.courses[i] = c; state.ci = i; }
+      else { state.courses.push(c); state.ci = state.courses.length - 1; }
+      state.sel = null; changed(); renderAll(); toast("Imported " + c.title);
+    } catch (e) { alert("Couldn't import: " + e.message); }
+  };
+  reader.readAsText(file);
+}
+
+/* ---------- settings dialog ---------- */
+function openSettings() {
+  $("setRepo").value = settings.repo; $("setBranch").value = settings.branch; $("setToken").value = settings.token;
+  $("dlgSettings").showModal();
+}
+$("btnSettings").onclick = openSettings;
+$("setCancel").onclick = () => $("dlgSettings").close();
+$("setForget").onclick = () => { settings.token = ""; LS.set("mq.settings", settings); $("dlgSettings").close(); status(); toast("Token removed from this browser."); };
+$("setSave").onclick = async () => {
+  settings.repo = $("setRepo").value.trim() || settings.repo;
+  settings.branch = $("setBranch").value.trim() || "main";
+  settings.token = $("setToken").value.trim();
+  LS.set("mq.settings", settings); $("dlgSettings").close();
+  if (hasUnpublished()) { status(); toast("Saved. Your draft is kept; Publish when ready."); return; }
+  await start(true);
+};
+$("btnPublish").onclick = publish;
+$("btnExport").onclick = exportJson;
+$("btnImport").onclick = () => $("fileImport").click();
+$("fileImport").onchange = (e) => { if (e.target.files[0]) importJson(e.target.files[0]); e.target.value = ""; };
+window.addEventListener("beforeunload", (e) => { if (hasUnpublished()) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ---------- start ---------- */
+async function start(forceRemote) {
+  const draft = LS.get(DRAFT_KEY, null);
+  if (!forceRemote && draft && draft.courses && draft.courses.length) {
+    state.courses = draft.courses; published = draft.published || {}; publishedIndex = draft.publishedIndex || "";
+    renderAll();
+    if (hasUnpublished()) toast("Restored your unpublished draft.");
+    // Pick up anything published from another device, but never overwrite a draft.
+    if (!hasUnpublished()) { try { await loadPublished(); renderAll(); } catch {} }
+    return;
+  }
+  try { await loadPublished(); }
+  catch (e) { status("Couldn't load lessons: " + e.message); state.courses = []; }
+  renderAll();
+}
+start(false);
+</script>
+</body>
+</html>

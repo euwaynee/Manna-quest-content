@@ -1,0 +1,11 @@
+{
+  "courses": [
+    {
+      "id": "exodus",
+      "title": "Journey Through Exodus",
+      "file": "exodus.json",
+      "version": 1,
+      "description": "Crossing the sea, bread from heaven, and the Sabbath (Exodus 14-20)."
+    }
+  ]
+}
