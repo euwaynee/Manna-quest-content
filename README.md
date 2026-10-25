@@ -3,7 +3,7 @@
 Lessons for the Manna Quest app. The app downloads `courses/index.json` and each course file from this repository.
 
 ## Editing lessons
-Open the editor: **https://euwaynee.github.io/manna-quest-content/**
+Open the editor: **https://euwaynee.github.io/Manna-quest-content/**
 
 1. Click **⚙ GitHub** and paste a fine-grained token (Contents: Read and write, only this repository). It is stored only in that browser.
 2. Pick a course (or **+ New**), add units, lessons and questions. Drafts save automatically in the browser.

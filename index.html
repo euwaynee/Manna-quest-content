@@ -100,7 +100,7 @@ code{background:var(--sv);padding:1px 5px;border-radius:5px}
   <h2>Connect to GitHub</h2>
   <p class="muted">Publishing writes your lessons to the content repository, and the app picks them up within a few minutes.
   Create a token at <b>github.com → Settings → Developer settings → Personal access tokens → Fine-grained tokens</b>:
-  repository access <i>Only select repositories</i> → <code>manna-quest-content</code>, permission <i>Contents: Read and write</i>.
+  repository access <i>Only select repositories</i> → <code>Manna-quest-content</code>, permission <i>Contents: Read and write</i>.
   The token is saved only in this browser.</p>
   <label>Repository (owner/name)</label><input type="text" id="setRepo">
   <label>Branch</label><input type="text" id="setBranch">
@@ -122,7 +122,7 @@ const LS = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
   del(k) { try { localStorage.removeItem(k); } catch {} },
 };
-const settings = Object.assign({ repo: "euwaynee/manna-quest-content", branch: "main", token: "" }, LS.get("mq.settings", {}));
+const settings = Object.assign({ repo: "euwaynee/Manna-quest-content", branch: "main", token: "" }, LS.get("mq.settings", {}));
 const DRAFT_KEY = "mq.draft";
 
 /* ---------- state ---------- */
