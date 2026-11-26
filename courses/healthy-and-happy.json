@@ -1,0 +1,305 @@
+{
+  "id": "healthy-and-happy",
+  "title": "Healthy and Happy (Test)",
+  "version": 1,
+  "description": "Lesson 1: exercise your body and your faith.",
+  "units": [
+    {
+      "id": "hh1",
+      "title": "Healthy and Happy 1",
+      "subtitle": "Body and faith",
+      "lessons": [
+        {
+          "id": "hh1-story",
+          "title": "The Story",
+          "reference": "Mavis Lindgren",
+          "questions": [
+            {
+              "type": "choice",
+              "prompt": "Mavis Lindgren had lung problems since childhood. At 60, what did she start doing every day?",
+              "options": [
+                "Swimming",
+                "Walking",
+                "Cycling",
+                "Lifting weights"
+              ],
+              "answer": 1,
+              "explanation": "She started walking. As her walking increased, her ailments began to disappear."
+            },
+            {
+              "type": "choice",
+              "prompt": "What did Mavis complete at age 70?",
+              "options": [
+                "A 20-mile run",
+                "A mountain climb",
+                "A cycle race",
+                "A long swim"
+              ],
+              "answer": 0,
+              "explanation": "She completed the Sacramento Pepsi 20-mile run, and later moved on to marathons."
+            },
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "At age 86, Mavis ran her 64th marathon.",
+              "answer": true,
+              "explanation": "In 1993 her 64th marathon put her in the New York Times."
+            },
+            {
+              "type": "choice",
+              "prompt": "Exercise has been called what?",
+              "options": [
+                "The Wonder Drug",
+                "The Quick Fix",
+                "The Last Resort",
+                "The Magic Pill"
+              ],
+              "answer": 0,
+              "explanation": "It strengthens the heart, lowers blood pressure and boosts energy."
+            },
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "Exercise can help prevent and manage Type 2 diabetes.",
+              "answer": true,
+              "explanation": "It helps, but don't stop treatment without medical advice. Check with a health worker before a new routine."
+            }
+          ]
+        },
+        {
+          "id": "hh1-body",
+          "title": "Move Your Body",
+          "reference": "Exercise and health",
+          "questions": [
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "Exercise also does wonders for the mind.",
+              "answer": true,
+              "explanation": "Exercise helps the mind as well as the body."
+            },
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "Exercise can increase endorphins, the “feel good” chemicals.",
+              "answer": true,
+              "explanation": "It may also help delay the onset of Alzheimer's disease."
+            },
+            {
+              "type": "match",
+              "prompt": "Match each type of exercise to what it does",
+              "pairs": [
+                {
+                  "left": "Aerobic",
+                  "right": "Builds endurance"
+                },
+                {
+                  "left": "Stretching",
+                  "right": "Improves flexibility"
+                },
+                {
+                  "left": "Strength",
+                  "right": "Builds muscle"
+                }
+              ],
+              "explanation": "These are three main types of exercise."
+            },
+            {
+              "type": "choice",
+              "prompt": "Which is convenient, inexpensive and one of the safest aerobic exercises?",
+              "options": [
+                "Walking",
+                "Sprinting",
+                "Mountain biking",
+                "Open-water swimming"
+              ],
+              "answer": 0,
+              "explanation": "Walking is an easy place to start."
+            },
+            {
+              "type": "choice",
+              "prompt": "What is the lesson's minimum goal?",
+              "options": [
+                "10 minutes, 2 days a week",
+                "30 minutes, 5 days a week",
+                "1 hour, 1 day a week",
+                "15 minutes, 3 days a week"
+              ],
+              "answer": 1,
+              "explanation": "Make it a way of life too: use the stairs instead of the elevator."
+            },
+            {
+              "type": "match",
+              "prompt": "Match each step for sticking with exercise",
+              "pairs": [
+                {
+                  "left": "Decision",
+                  "right": "Make up your mind"
+                },
+                {
+                  "left": "Pleasure",
+                  "right": "Pick what you enjoy"
+                },
+                {
+                  "left": "Strategy",
+                  "right": "Set a time and place"
+                },
+                {
+                  "left": "Goals",
+                  "right": "Track your progress"
+                }
+              ],
+              "explanation": "Three more steps: Right Away, Perseverance and Partner."
+            },
+            {
+              "type": "choice",
+              "prompt": "You missed some exercise this week. What does Perseverance say?",
+              "options": [
+                "Give up",
+                "Get up and move on",
+                "Wait until next year",
+                "Hide it"
+              ],
+              "answer": 1,
+              "explanation": "The other steps: begin today, and find a partner for support."
+            }
+          ]
+        },
+        {
+          "id": "hh1-faith",
+          "title": "Exercise Your Faith",
+          "reference": "Joshua 14; Luke 24; Mark 11",
+          "questions": [
+            {
+              "type": "fill",
+              "prompt": "Complete the verse (Joshua 14:11, KJV)",
+              "verse": "As yet I am as ___ this day as I was in the day that Moses sent me.",
+              "bank": [
+                "strong",
+                "young",
+                "tall",
+                "swift"
+              ],
+              "answer": "strong"
+            },
+            {
+              "type": "choice",
+              "prompt": "Who joined the two men walking to Emmaus? (Luke 24:13-15)",
+              "options": [
+                "Peter",
+                "An angel",
+                "Jesus",
+                "John"
+              ],
+              "answer": 2,
+              "explanation": "When we walk today, this divine Companion is willing to walk with us."
+            },
+            {
+              "type": "fill",
+              "prompt": "Complete the verse (Mark 11:22, KJV)",
+              "verse": "Have ___ in God.",
+              "bank": [
+                "faith",
+                "fear",
+                "doubt",
+                "rest"
+              ],
+              "answer": "faith"
+            },
+            {
+              "type": "match",
+              "prompt": "Match each person to what happened",
+              "pairs": [
+                {
+                  "left": "Mary",
+                  "right": "Water became wine"
+                },
+                {
+                  "left": "Joshua",
+                  "right": "Jericho's walls fell"
+                },
+                {
+                  "left": "David",
+                  "right": "Goliath was defeated"
+                }
+              ],
+              "explanation": "So let's exercise faith!"
+            }
+          ]
+        },
+        {
+          "id": "hh1-prints",
+          "title": "God's Fingerprints",
+          "reference": "Psalm 139:14; Daniel 2",
+          "questions": [
+            {
+              "type": "fill",
+              "prompt": "Complete the verse (Psalm 139:14, KJV)",
+              "verse": "I am fearfully and wonderfully ___.",
+              "bank": [
+                "made",
+                "kept",
+                "known",
+                "led"
+              ],
+              "answer": "made"
+            },
+            {
+              "type": "truefalse",
+              "prompt": "True or false?",
+              "statement": "In Daniel 2, the image's chest and arms were brass.",
+              "answer": false,
+              "explanation": "They were silver. The belly and thighs were brass (Daniel 2:32)."
+            },
+            {
+              "type": "choice",
+              "prompt": "What struck the image and then filled the whole earth? (Daniel 2:34-35)",
+              "options": [
+                "A flood",
+                "A stone",
+                "A fire",
+                "A sword"
+              ],
+              "answer": 1,
+              "explanation": "The stone represents Christ's Kingdom."
+            },
+            {
+              "type": "match",
+              "prompt": "Match each part of the image to its kingdom",
+              "pairs": [
+                {
+                  "left": "Gold head",
+                  "right": "Babylon"
+                },
+                {
+                  "left": "Silver chest",
+                  "right": "Medo-Persia"
+                },
+                {
+                  "left": "Brass thighs",
+                  "right": "Greece"
+                },
+                {
+                  "left": "Iron legs",
+                  "right": "Rome"
+                }
+              ],
+              "explanation": "The feet of iron and clay represent divided Europe."
+            },
+            {
+              "type": "order",
+              "prompt": "Put the image in order, from top to bottom",
+              "pieces": [
+                "Head of gold",
+                "Chest of silver",
+                "Thighs of brass",
+                "Legs of iron",
+                "Feet of iron and clay"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

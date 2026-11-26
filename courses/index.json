@@ -6,6 +6,13 @@
       "file": "exodus.json",
       "version": 1,
       "description": "Crossing the sea, bread from heaven, and the Sabbath (Exodus 14-20)."
+    },
+    {
+      "id": "healthy-and-happy",
+      "title": "Healthy and Happy (Test)",
+      "file": "healthy-and-happy.json",
+      "version": 1,
+      "description": "Lesson 1: exercise your body and your faith."
     }
   ]
 }
